@@ -1,12 +1,14 @@
 <div align="center">
 
-# 🍻 Bardie
+<img src=".github/logo.png" width="120" alt="Logo do Bardie" />
+
+# Bardie
 
 **Jogo competitivo de rolê em bares de Curitiba**
 
 Check-in num bar de verdade, partida da noite com quem está lá e pontos pelo que acontece no rolê.
 
-[![Site](https://img.shields.io/badge/no_ar-bardie--mu.vercel.app-D10000?style=for-the-badge)](https://bardie-mu.vercel.app)
+[![Abrir o app](https://img.shields.io/badge/abrir_o_app-bardie--mu.vercel.app-D10000?style=for-the-badge)](https://bardie-mu.vercel.app)
 ![Status](https://img.shields.io/badge/status-em_teste_com_amigos-0A0A0A?style=for-the-badge)
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -19,7 +21,8 @@ Check-in num bar de verdade, partida da noite com quem está lá e pontos pelo q
 
 </div>
 
-> **Esta é a vitrine do projeto.** O código-fonte fica num repositório privado. Posso mostrar e explicar o código numa conversa ou entrevista: é só me chamar pelo [meu perfil](https://github.com/migueldecarlogomes).
+> [!NOTE]
+> **Este é o repositório demonstrativo do Bardie.** Ele mostra a estrutura real do projeto: as mesmas pastas e os nomes reais dos arquivos, com um README em cada pasta explicando o que ela faz. O código-fonte fica num repositório privado. Posso mostrar e explicar o código numa conversa ou entrevista: é só me chamar pelo [meu perfil](https://github.com/migueldecarlogomes).
 
 ---
 
@@ -40,6 +43,41 @@ O foco é o **rolê, não o álcool**: beber nunca vale mais ponto que o resto, 
 | 📸 **Social** | Feed, stories, álbum do rolê, chat, amizades, bloquear e denunciar. |
 | 💚 **Cuidado** | Limites de bebida que não se desligam, pedido de ajuda pra galera e contato de confiança. |
 
+## 🗂️ Estrutura do projeto
+
+Toque numa pasta pra ver os arquivos dela e o que ela faz.
+
+```
+Bardie/
+├── Bardie.UI/              📱 o app (Expo + React Native)
+│   ├── src/
+│   │   ├── app/            providers, portão de entrada e navegação
+│   │   ├── features/       o jogo, uma pasta por assunto (12)
+│   │   └── shared/         kit visual, hooks, serviços e tema
+│   ├── assets/             ícones, logo e animação de abertura
+│   ├── public/             PWA: página base, manifesto e service worker
+│   └── tests/              testes do app
+├── Bardie.API/             ⚙️ o back
+│   ├── src/modules/        API em Node: rotas + validação + banco (22 módulos)
+│   ├── supabase/
+│   │   ├── migrations/     o banco versionado (65 migrações)
+│   │   ├── functions/      Edge Functions (login, fotos, mapa, push)
+│   │   └── tests/          550+ checagens das regras do jogo
+│   └── tests/              testes da API
+├── api/                    entrada da API na Vercel
+├── docs/                   spec do jogo, arquitetura e configuração
+└── .github/workflows/      testes, cópia do banco e manutenção automáticos
+```
+
+| Pasta | O que tem |
+|---|---|
+| [`Bardie.UI/`](Bardie.UI) | O app, com o mapa de todas as features |
+| [`Bardie.UI/src/features/partida/`](Bardie.UI/src/features/partida) | O coração do jogo: a partida da noite |
+| [`Bardie.UI/src/features/planos/`](Bardie.UI/src/features/planos) | Criar rolê e a votação de bar |
+| [`Bardie.API/`](Bardie.API) | O back: API, banco e testes |
+| [`Bardie.API/supabase/migrations/`](Bardie.API/supabase/migrations) | Todas as migrações do banco |
+| [`docs/`](docs) | Os documentos do projeto |
+
 ## 🏗️ Arquitetura
 
 ```mermaid
@@ -52,9 +90,10 @@ flowchart LR
     App --> Cloud["🖼️ Cloudinary"]
 ```
 
-- **O app** é um só código pra Android, iOS e web. Na prática, a turma usa como PWA no iPhone, então câmera, GPS e notificações precisam funcionar no navegador.
+- **O app** é um código só pra Android, iOS e web. Na prática, a turma usa como PWA no iPhone, então câmera, GPS e notificações precisam funcionar no navegador.
 - **A API** junta as respostas, valida tudo que chega e controla o limite de pedidos.
 - **O banco** guarda as regras do jogo. Pontos, check-in e travas rodam em funções SQL, numa transação só.
+- **As camadas do app** só dependem num sentido (`app → features → shared`), e o lint barra import no sentido errado.
 
 ## 🧠 Decisões técnicas
 
@@ -79,9 +118,11 @@ flowchart LR
 
 | | |
 |---|---|
-| Migrações de banco | 65+ |
+| Arquivos no projeto | 470+ |
+| Migrações de banco | 65 |
 | Checagens das regras no banco | 550+ |
-| Áreas do app | 12: partida, bares, bando, ranking, feed, chat, saúde... |
+| Áreas do app | 12 |
+| Módulos da API | 22 |
 | Custo mensal | R$ 0 |
 
 ## 🛠️ Como trabalho
