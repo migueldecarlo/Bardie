@@ -8,7 +8,7 @@
 
 Check-in num bar de verdade, partida da noite com quem está lá e pontos pelo que acontece no rolê.
 
-[![Abrir o app](https://img.shields.io/badge/abrir_o_app-bardie--mu.vercel.app-D10000?style=for-the-badge)](https://bardie-mu.vercel.app)
+[![Abrir o app](https://img.shields.io/badge/abrir_o_app-bardie.com.br-D10000?style=for-the-badge)](https://bardie.com.br)
 ![Status](https://img.shields.io/badge/status-em_teste_com_amigos-0A0A0A?style=for-the-badge)
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
