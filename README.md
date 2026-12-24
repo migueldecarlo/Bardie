@@ -22,7 +22,7 @@ Check-in num bar de verdade, partida da noite com quem está lá e pontos pelo q
 </div>
 
 > [!NOTE]
-> **Este é o repositório demonstrativo do Bardie.** Ele mostra a estrutura real do projeto: as mesmas pastas e os nomes reais dos arquivos, com um README em cada pasta explicando o que ela faz. O código-fonte fica num repositório privado. Posso mostrar e explicar o código numa conversa ou entrevista: é só me chamar pelo [meu perfil](https://github.com/migueldecarlogomes).
+> **Este é o repositório demonstrativo do Bardie.** Ele mostra a estrutura real do projeto: as mesmas pastas e os nomes reais dos arquivos, com um README em cada pasta explicando o que ela faz. O código-fonte fica num repositório privado. Posso mostrar e explicar o código numa conversa ou entrevista: é só me chamar pelo [meu perfil](https://github.com/migueldecarlo).
 
 ---
 
@@ -136,7 +136,7 @@ flowchart LR
 
 <div align="center">
 
-Feito em Curitiba por **[Miguel de Carlo Gomes](https://github.com/migueldecarlogomes)**
+Feito em Curitiba por **[Miguel de Carlo Gomes](https://github.com/migueldecarlo)**
 
 <sub>© 2026 Miguel de Carlo Gomes. Todos os direitos reservados.</sub>
 
